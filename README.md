@@ -2,7 +2,7 @@
 
 Code for the data article **"EduPath-ID: Cross-Campus Dataset of Indonesian Undergraduate and Master's Student Records for Dropout and Graduation Prediction"** (Data in Brief, submitted).
 
-The dataset itself is published in Mendeley Data: https://doi.org/10.17632/97htzhbk9b.1 (CC BY 4.0). It contains anonymised academic records of 33,922 students from two public universities in East Java, Indonesia, referred to as University A and University B (names withheld at the request of the universities).
+The dataset itself is published in Mendeley Data: https://doi.org/10.17632/zcryf5kpzn.1 (CC BY 4.0). It contains anonymised academic records of 33,922 students from two public universities in East Java, Indonesia, referred to as University A and University B (names withheld at the request of the universities).
 
 ## Repository structure
 
