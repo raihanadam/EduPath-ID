@@ -44,7 +44,7 @@ Models: XGBoost, LightGBM, MLP, DNN (PyTorch), stacking (logistic regression), a
 
 `build_data.py` and `write_xlsx.py` start from internally harmonised files. The raw extracts contain student names and numbers and are not public, so these two scripts document the anonymisation steps but cannot be run without the internal files. The random seed and the location labels used to group domicile are kept in a private `private_config.json` that is not released, so that the universities cannot be identified.
 
-Anonymisation applied (following the data-release permission of the universities): university names withheld; student names removed; student numbers replaced by numbers in random order; faculty names replaced by codes; parental income and marital status removed; age, test scores (TPA, TOEFL), and domicile grouped; GPA rounded to one decimal; course codes replaced by random codes; graduation date replaced by graduation term; and local suppression so that every combination of quasi-identifiers is shared by at least five students (k = 5).
+Anonymisation applied (following the data-release permission of the universities): university names withheld; student names removed; student numbers replaced by numbers in random order; faculty names replaced by codes; parental income and marital status removed; admission routes (4 groups), age, test scores (TPA, TOEFL; 50-point ranges), and domicile (same city / same province / different province or unknown) grouped; GPA rounded to one decimal; course codes replaced by random codes; graduation date replaced by graduation term; and local suppression so that every combination of quasi-identifiers is shared by at least five students (k = 5).
 
 ## Citation
 

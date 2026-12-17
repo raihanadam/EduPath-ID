@@ -23,13 +23,15 @@ def fixdd(dd, frames):
         if v in ('PrepGPA', 'GPA', 'SemesterGPA', 'CumulativeGPA'):
             r['Description'] = r['Description'].rstrip('.') + ', rounded to one decimal'
         if v == 'Domicile':
-            r.update(Description="Domicile relative to the university: same city, another city or regency in the same province, or elsewhere (the source system does not separate other provinces, abroad, and unrecorded)", **{'Values / range': 'Same city; Same province; Other or not specified'})
+            r.update(Description="Domicile relative to the university: same city, another city or regency in the same province, or a different province or unknown (the source system does not separate other provinces, abroad, and unrecorded)", **{'Values / range': 'Same city; Same province; Different province or unknown'})
         if v == 'CourseList':
             r.update(Description='Comma-separated course codes of the semester, replaced by random codes (one fixed random code per course); UNDEFINED marks a course without a code in the source system; blank if no course was taken', **{'Values / range': 'e.g. C524, C608, C992'})
         if v == 'GraduationDate':
             r.update(Variable='GraduationPeriod', Type='Categorical', Description='Academic year and term of graduation (instead of the exact date); blank if not graduated', **{'Values / range': '2016/2017 Odd to 2025/2026 Odd'})
         if v == 'GradeE':
             r['Description'] = 'Number of courses graded E; also counts courses whose final grade had not yet been entered (e.g., thesis courses in progress or courses of the ongoing semester), so it may not agree with SemesterGPA'
+        if v == 'AdmissionPathway':
+            r.update(Description='Admission route, in four groups: National achievement-based selection (SNMPTN/SNBP, including KIP-K recipients); National test-based selection (SBMPTN/SNBT, including KIP-K recipients); Institutional selection (selection run by the university, including achievement, partnership, international class (IUP), and applied bachelor routes); Other (recognition of prior learning, institutional cooperation, ADIK, and PBSB)', **{'Values / range': 'National achievement-based selection; National test-based selection; Institutional selection; Other'})
         if v == 'Faculty':
             r['Description'] = 'Faculty code (F01-F07); faculty names withheld'
         if v == 'StudentID':
@@ -59,7 +61,7 @@ readA = ["EduPath-ID - University A (a public university in East Java, Indonesia
  'S2_Master / GraduationStatus: recorded per semester; a student is graduated when the last semester row shows Graduated (400 of 684 students).', None, 'ANONYMISATION (following the data-release permission of the university)',
  'The name of the university is not given. Student names were removed. Student numbers were replaced by numbers 1 to n assigned in random order; no table linking them to the original numbers was kept. Faculty names were replaced by codes F01-F07.',
  'Removed variables: parental income (S1 and S2) and marital status (S2).',
- 'Grouped or rounded variables: exact age -> AgeGroup (S1); academic potential test score -> TPAScoreRange (S1); TOEFL score -> TOEFLScoreRange (S2); domicile -> Same city / Same province / Other or not specified (S2); exact graduation date -> graduation term (S2); all GPA values rounded to one decimal.',
+ 'Grouped or rounded variables: exact age -> AgeGroup (S1); academic potential test score -> TPAScoreRange (S1); TOEFL score -> TOEFLScoreRange (S2); domicile -> Same city / Same province / Different province or unknown (S2); 17 admission routes -> 4 AdmissionPathway groups (S1); exact graduation date -> graduation term (S2); all GPA values rounded to one decimal.',
  'Course codes in CourseList (S2) were replaced by random codes; each course keeps the same random code throughout the sheet.',
  f"Local suppression for 5-anonymity (empty cells): S1 quasi-identifiers CohortYear, Programme, Gender, AgeGroup - AgeGroup suppressed for {a1['AgeGroup']} students, Gender for {a1['Gender']}, Programme for {a1['Programme']}. "
  f"S2 quasi-identifiers CohortYear, Gender, AgeRange, Domicile - Domicile suppressed for {a2['Domicile']} students, AgeRange for {a2['AgeRange']}, Gender for {a2['Gender']}. Every combination of quasi-identifiers is shared by at least 5 students.",

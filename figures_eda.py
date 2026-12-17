@@ -80,7 +80,7 @@ ax = axat(f, bx, ys[0], bw, RH)
 ax.barh([short(i) for i in ap.index], ap.r * 100, color=[ORANGE if v > 0.1 else BLUE for v in ap.r], height=0.62, edgecolor='white')
 for i, (rv, nv) in enumerate(zip(ap.r * 100, ap.n)): ax.text(rv + 0.4, i, f'{rv:.1f}%', va='center', fontsize=VS - 0.4)
 ax.set_xlim(0, ap.r.max() * 100 * 1.3); ax.grid(axis='y', visible=False); ax.tick_params(axis='y', labelsize=5.6)
-ax.set_xlabel('Dropout rate (%)', fontsize=LS, labelpad=1.5); ax.set_title('(b) Univ. A S1: dropout rate by admission pathway (n ≥ 100)', fontsize=TS, loc='right', color=INK, pad=4)
+ax.set_xlabel('Dropout rate (%)', fontsize=LS, labelpad=1.5); ax.set_title('(b) Univ. A S1: dropout rate by admission pathway', fontsize=TS, loc='right', color=INK, pad=4)
 # (c) master's records per semester by final status
 PW = (W - 2 * YL - 0.30 - 0.14) / 2
 ax = axat(f, YL, ys[1], PW, RH)

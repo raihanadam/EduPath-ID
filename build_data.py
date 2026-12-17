@@ -22,6 +22,18 @@ def random_ids(df, key='StudentID'):
 
 # ---------------- University A, undergraduate ----------------
 A1 = A1.drop(columns=['ParentalIncome'])
+PATH = {'National Achievement-Based Selection (SNMPTN/SNBP)': 'National achievement-based selection',
+        'National Achievement-Based Selection with KIP-K Scholarship': 'National achievement-based selection',
+        'National Test-Based Selection (SBMPTN)': 'National test-based selection',
+        'National Test-Based Selection with KIP-K Scholarship': 'National test-based selection',
+        'Independent Selection': 'Institutional selection', 'Independent Selection - Partnership': 'Institutional selection',
+        'International Undergraduate Programme (IUP)': 'Institutional selection', 'Applied Bachelor - Regular': 'Institutional selection',
+        'Applied Bachelor - Achievement': 'Institutional selection', 'Applied Bachelor - Bidikmisi Scholarship': 'Institutional selection',
+        'Bachelor - Achievement': 'Institutional selection', 'Bachelor - Achievement with KIP-K Scholarship': 'Institutional selection',
+        'Recognition of Prior Learning - Cross Pathway': 'Other', 'Recognition of Prior Learning - Degree Continuation': 'Other',
+        'Bachelor - Institutional Cooperation': 'Other', 'Affirmative Admission (ADIK)': 'Other', 'Ministry of Religious Affairs Scholarship (PBSB)': 'Other'}
+assert set(A1.AdmissionPathway.dropna()) <= set(PATH), set(A1.AdmissionPathway.dropna()) - set(PATH)
+A1['AdmissionPathway'] = A1.AdmissionPathway.map(PATH)
 A1['AgeGroup'] = pd.cut(A1.Age, [0, 20, 21, 22, 99], labels=['<=20', '21', '22', '>=23']).astype(object)
 A1.loc[A1.Age.isna(), 'AgeGroup'] = np.nan
 A1['TPAScoreRange'] = A1.TPAScore.map(lambda v: band(v, 400, 600, 50))
@@ -37,7 +49,7 @@ def dom(v):
     if pd.isna(v): return v
     if v == CFG['home_city']: return 'Same city'
     if any(k in v for k in CFG['province_keywords']): return 'Same province'
-    return 'Other or not specified'
+    return 'Different province or unknown'
 A2['Domicile'] = A2.Domicile.map(dom)
 A2 = A2.drop(columns=['MaritalStatus', 'ParentalIncome'])
 A2['TOEFLScoreRange'] = A2.TOEFLScore.map(lambda v: band(v, 400, 600, 50))
